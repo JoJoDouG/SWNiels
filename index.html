@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawGroom — Toilettage & Mise en Relation</title>
+  <meta name="description" content="PawGroom connecte les propriétaires de chiens avec les meilleurs toiletteurs près de chez vous. Réservez facilement, rapidement et en toute confiance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="logo-link">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">Paw<span class="logo-accent">Groom</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#how-it-works" class="nav-link">Comment ça marche</a></li>
+        <li><a href="#groomers" class="nav-link">Toiletteurs</a></li>
+        <li><a href="#testimonials" class="nav-link">Avis</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#groomers" class="btn btn-outline" id="nav-login">Se connecter</a>
+        <a href="#booking-modal" class="btn btn-primary" id="nav-cta" onclick="openModal()">Réserver</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-blob blob1"></div>
+      <div class="hero-blob blob2"></div>
+      <div class="hero-blob blob3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>+2 500 toiletteurs certifiés en France</span>
+        </div>
+        <h1 class="hero-title">
+          Votre chien mérite<br />
+          <em class="gradient-text">le meilleur soin</em>
+        </h1>
+        <p class="hero-subtitle">
+          Trouvez le toiletteur idéal près de chez vous. Réservez en ligne, 
+          suivez en temps réel et repartez avec un chien resplendissant.
+        </p>
+        <div class="hero-search" id="hero-search">
+          <div class="search-box">
+            <span class="search-icon">📍</span>
+            <input type="text" id="location-input" placeholder="Votre ville ou code postal…" />
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🐶</span>
+            <select id="breed-select">
+              <option value="">Race du chien</option>
+              <option>Golden Retriever</option>
+              <option>Caniche</option>
+              <option>Labrador</option>
+              <option>Berger Allemand</option>
+              <option>Yorkshire</option>
+              <option>Bichon</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <button class="btn btn-search" id="search-btn" onclick="searchGroomers()">
+            Trouver un toiletteur
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number" data-target="2500">0</span><span>+</span>
+            <span class="stat-label">Toiletteurs</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="48000">0</span><span>+</span>
+            <span class="stat-label">Réservations</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="98">0</span><span>%</span>
+            <span class="stat-label">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <div class="hero-image-bg"></div>
+        <img src="images/hero_dog.png" alt="Chien toiletté" class="hero-image" id="hero-img" />
+        <div class="hero-card card-top" id="hero-card-top">
+          <span class="card-emoji">⭐</span>
+          <div>
+            <strong>4.9/5</strong>
+            <span>Note moyenne</span>
+          </div>
+        </div>
+        <div class="hero-card card-bottom" id="hero-card-bottom">
+          <span class="card-emoji">✅</span>
+          <div>
+            <strong>Réservé !</strong>
+            <span>Prochain RDV : demain 10h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f8f7ff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== BRANDS / TRUST ===== -->
+  <section class="trust-bar" id="trust-bar">
+    <div class="container">
+      <p class="trust-label">Ils nous font confiance</p>
+      <div class="trust-logos">
+        <div class="trust-logo">🏆 PetExpert</div>
+        <div class="trust-logo">🌿 GreenPaw</div>
+        <div class="trust-logo">💎 LuxuryPets</div>
+        <div class="trust-logo">🐕 DogWorld</div>
+        <div class="trust-logo">🇫🇷 VétérinaireFR</div>
+        <div class="trust-logo">🏅 PawCertified</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nos services</span>
+        <h2 class="section-title">Tout ce dont votre chien a besoin</h2>
+        <p class="section-subtitle">Des prestations professionnelles adaptées à chaque race et besoin</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" id="service-bain">
+          <div class="service-icon-wrap" style="--c: #e8d5ff;">
+            <span class="service-icon">🛁</span>
+          </div>
+          <h3>Bain & Séchage</h3>
+          <p>Shampoing professionnel, rinçage, séchage adapté à chaque type de pelage.</p>
+          <div class="service-price">À partir de <strong>25€</strong></div>
+          <a href="#" class="service-link" onclick="openModal()">Réserver →</a>
+        </div>
+        <div class="service-card featured" id="service-toilettage">
+          <div class="featured-badge">Le plus populaire</div>
+          <div class="service-icon-wrap" style="--c: #d4f0e8;">
+            <span class="service-icon">✂️</span>
+          </div>
+          <h3>Toilettage Complet</h3>
+          <p>Bain, coupe, brossage, nettoyage des oreilles, coupe des griffes inclus.</p>
+          <div class="service-price">À partir de <strong>45€</strong></div>
+          <a href="#" class="service-link" onclick="openModal()">Réserver →</a>
+        </div>
+        <div class="service-card" id="service-coupe">
+          <div class="service-icon-wrap" style="--c: #ffecd5;">
+            <span class="service-icon">💈</span>
+          </div>
+          <h3>Coupe & Stylisme</h3>
+          <p>Coupe sur mesure selon la race, tendances et préférences du propriétaire.</p>
+          <div class="service-price">À partir de <strong>35€</strong></div>
+          <a href="#" class="service-link" onclick="openModal()">Réserver →</a>
+        </div>
+        <div class="service-card" id="service-spa">
+          <div class="service-icon-wrap" style="--c: #d5e8ff;">
+            <span class="service-icon">💆</span>
+          </div>
+          <h3>Spa & Relaxation</h3>
+          <p>Massage, soins hydratants, huiles essentielles adaptées pour votre animal.</p>
+          <div class="service-price">À partir de <strong>55€</strong></div>
+          <a href="#" class="service-link" onclick="openModal()">Réserver →</a>
+        </div>
+        <div class="service-card" id="service-ongles">
+          <div class="service-icon-wrap" style="--c: #ffe8d5;">
+            <span class="service-icon">🐾</span>
+          </div>
+          <h3>Soins des Griffes</h3>
+          <p>Coupe, limage et pose de vernis (nail art pour chiens !) en toute sécurité.</p>
+          <div class="service-price">À partir de <strong>15€</strong></div>
+          <a href="#" class="service-link" onclick="openModal()">Réserver →</a>
+        </div>
+        <div class="service-card" id="service-domicile">
+          <div class="service-icon-wrap" style="--c: #d5ffe8;">
+            <span class="service-icon">🏠</span>
+          </div>
+          <h3>À Domicile</h3>
+          <p>Un toiletteur se déplace chez vous pour le confort de votre chien.</p>
+          <div class="service-price">À partir de <strong>65€</strong></div>
+          <a href="#" class="service-link" onclick="openModal()">Réserver →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="hiw-bg">
+      <div class="hiw-blob"></div>
+    </div>
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag light-tag">Simple & Rapide</span>
+        <h2 class="section-title light">Comment ça marche ?</h2>
+        <p class="section-subtitle light">En 3 étapes, trouvez et réservez le meilleur toiletteur</p>
+      </div>
+      <div class="steps-wrapper">
+        <div class="step" id="step-1">
+          <div class="step-number">01</div>
+          <div class="step-icon">🔍</div>
+          <h3>Recherchez</h3>
+          <p>Entrez votre ville et les besoins de votre chien pour découvrir les toiletteurs disponibles près de vous.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-2">
+          <div class="step-number">02</div>
+          <div class="step-icon">📅</div>
+          <h3>Réservez</h3>
+          <p>Choisissez votre créneau, comparez les profils, les avis et les tarifs en toute transparence.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-3">
+          <div class="step-number">03</div>
+          <div class="step-icon">🌟</div>
+          <h3>Profitez</h3>
+          <p>Votre chien est entre de bonnes mains. Suivez la session et laissez un avis après.</p>
+        </div>
+      </div>
+      <div class="hiw-images">
+        <img src="images/dog_bath.png" alt="Bain du chien" class="hiw-img hiw-img-left" />
+        <img src="images/dog_groomed.png" alt="Chien toiletté" class="hiw-img hiw-img-right" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GROOMERS ===== -->
+  <section class="groomers" id="groomers">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Notre réseau</span>
+        <h2 class="section-title">Nos toiletteurs stars</h2>
+        <p class="section-subtitle">Des professionnels certifiés, vérifiés et notés par la communauté</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" onclick="filterGroomers('all', this)" id="filter-all">Tous</button>
+        <button class="filter-btn" onclick="filterGroomers('top', this)" id="filter-top">⭐ Top notés</button>
+        <button class="filter-btn" onclick="filterGroomers('domicile', this)" id="filter-home">🏠 À domicile</button>
+        <button class="filter-btn" onclick="filterGroomers('certified', this)" id="filter-cert">✅ Certifiés</button>
+      </div>
+      <div class="groomers-grid" id="groomers-grid">
+        <div class="groomer-card" data-tags="top certified" id="groomer-1">
+          <div class="groomer-img-wrap">
+            <img src="images/groomer_portrait.png" alt="Sophie M." class="groomer-img" />
+            <span class="groomer-badge certified">✅ Certifiée</span>
+            <button class="groomer-fav" onclick="toggleFav(this)" title="Favori">♡</button>
+          </div>
+          <div class="groomer-info">
+            <h3>Sophie Martin</h3>
+            <p class="groomer-location">📍 Paris 11e</p>
+            <div class="groomer-rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span class="rating-count">4.9 (127 avis)</span>
+            </div>
+            <div class="groomer-tags">
+              <span class="tag">Toutes races</span>
+              <span class="tag">Salon</span>
+              <span class="tag">Urgences</span>
+            </div>
+            <div class="groomer-footer">
+              <span class="groomer-price">Dès 45€</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal()" id="book-sophie">Réserver</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="groomer-card" data-tags="domicile certified" id="groomer-2">
+          <div class="groomer-img-wrap">
+            <div class="groomer-avatar" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">
+              <span>JD</span>
+            </div>
+            <span class="groomer-badge home">🏠 Domicile</span>
+            <button class="groomer-fav" onclick="toggleFav(this)" title="Favori">♡</button>
+          </div>
+          <div class="groomer-info">
+            <h3>Julien Dubois</h3>
+            <p class="groomer-location">📍 Lyon 6e</p>
+            <div class="groomer-rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span class="rating-count">4.8 (89 avis)</span>
+            </div>
+            <div class="groomer-tags">
+              <span class="tag">Grands chiens</span>
+              <span class="tag">Domicile</span>
+            </div>
+            <div class="groomer-footer">
+              <span class="groomer-price">Dès 65€</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal()" id="book-julien">Réserver</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="groomer-card" data-tags="top" id="groomer-3">
+          <div class="groomer-img-wrap">
+            <div class="groomer-avatar" style="background: linear-gradient(135deg, #34d399, #059669);">
+              <span>ML</span>
+            </div>
+            <span class="groomer-badge top">🏆 Top</span>
+            <button class="groomer-fav" onclick="toggleFav(this)" title="Favori">♡</button>
+          </div>
+          <div class="groomer-info">
+            <h3>Marie Lefebvre</h3>
+            <p class="groomer-location">📍 Bordeaux Centre</p>
+            <div class="groomer-rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span class="rating-count">5.0 (212 avis)</span>
+            </div>
+            <div class="groomer-tags">
+              <span class="tag">Caniches</span>
+              <span class="tag">Stylisme</span>
+              <span class="tag">Bichons</span>
+            </div>
+            <div class="groomer-footer">
+              <span class="groomer-price">Dès 50€</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal()" id="book-marie">Réserver</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="groomer-card" data-tags="certified domicile" id="groomer-4">
+          <div class="groomer-img-wrap">
+            <div class="groomer-avatar" style="background: linear-gradient(135deg, #f97316, #dc2626);">
+              <span>AT</span>
+            </div>
+            <span class="groomer-badge certified">✅ Certifiée</span>
+            <button class="groomer-fav" onclick="toggleFav(this)" title="Favori">♡</button>
+          </div>
+          <div class="groomer-info">
+            <h3>Amélie Thomas</h3>
+            <p class="groomer-location">📍 Marseille 8e</p>
+            <div class="groomer-rating">
+              <span class="stars">⭐⭐⭐⭐</span>
+              <span class="rating-count">4.7 (66 avis)</span>
+            </div>
+            <div class="groomer-tags">
+              <span class="tag">Spa</span>
+              <span class="tag">Domicile</span>
+              <span class="tag">Chiots</span>
+            </div>
+            <div class="groomer-footer">
+              <span class="groomer-price">Dès 55€</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal()" id="book-amelie">Réserver</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="groomer-card" data-tags="top certified" id="groomer-5">
+          <div class="groomer-img-wrap">
+            <div class="groomer-avatar" style="background: linear-gradient(135deg, #60a5fa, #2563eb);">
+              <span>PB</span>
+            </div>
+            <span class="groomer-badge top">🏆 Top</span>
+            <button class="groomer-fav" onclick="toggleFav(this)" title="Favori">♡</button>
+          </div>
+          <div class="groomer-info">
+            <h3>Pierre Benoit</h3>
+            <p class="groomer-location">📍 Toulouse Centre</p>
+            <div class="groomer-rating">
+              <span class="stars">⭐⭐⭐⭐⭐</span>
+              <span class="rating-count">4.9 (143 avis)</span>
+            </div>
+            <div class="groomer-tags">
+              <span class="tag">Bergers</span>
+              <span class="tag">Labradors</span>
+            </div>
+            <div class="groomer-footer">
+              <span class="groomer-price">Dès 40€</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal()" id="book-pierre">Réserver</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="groomer-card" data-tags="domicile" id="groomer-6">
+          <div class="groomer-img-wrap">
+            <div class="groomer-avatar" style="background: linear-gradient(135deg, #f472b6, #db2777);">
+              <span>CG</span>
+            </div>
+            <span class="groomer-badge home">🏠 Domicile</span>
+            <button class="groomer-fav" onclick="toggleFav(this)" title="Favori">♡</button>
+          </div>
+          <div class="groomer-info">
+            <h3>Clara Girard</h3>
+            <p class="groomer-location">📍 Nice Promenade</p>
+            <div class="groomer-rating">
+              <span class="stars">⭐⭐⭐⭐</span>
+              <span class="rating-count">4.6 (48 avis)</span>
+            </div>
+            <div class="groomer-tags">
+              <span class="tag">Petits chiens</span>
+              <span class="tag">Yorkshire</span>
+            </div>
+            <div class="groomer-footer">
+              <span class="groomer-price">Dès 60€</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal()" id="book-clara">Réserver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="groomers-cta">
+        <a href="#" class="btn btn-outline-dark" id="see-all-groomers">Voir tous les toiletteurs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Témoignages</span>
+        <h2 class="section-title">Ce qu'ils disent de nous</h2>
+        <p class="section-subtitle">Des milliers de propriétaires heureux nous font confiance chaque jour</p>
+      </div>
+      <div class="testimonials-slider" id="testimonials-slider">
+        <div class="testimonial-card active" id="testi-1">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"Incroyable service ! Sophie a transformé mon Golden en vrai prince. Mon chien était stressé avant mais il est ressorti tout heureux. Je recommande à 1000% !"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">
+              <span>LM</span>
+            </div>
+            <div>
+              <strong>Lucie Moreau</strong>
+              <span>Paris, Golden Retriever</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="testi-2">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"J'ai trouvé Julien en 2 minutes sur PawGroom. Il est venu à domicile, mon Labrador n'a jamais été aussi propre. Le prix était vraiment raisonnable !"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #34d399, #059669);">
+              <span>TK</span>
+            </div>
+            <div>
+              <strong>Thomas Klein</strong>
+              <span>Lyon, Labrador</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="testi-3">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"Marie est une vraie artiste ! Mon caniche ressemble à un champion de concours. La réservation en ligne est tellement simple, je ne passe plus par ailleurs."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #f97316, #dc2626);">
+              <span>NP</span>
+            </div>
+            <div>
+              <strong>Nathalie Petit</strong>
+              <span>Bordeaux, Caniche</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="testi-4">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"Service irréprochable du début à la fin. La plateforme est claire, les prix affichés, les avis authentiques. Enfin un site de toilettage digne de ce nom !"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background: linear-gradient(135deg, #60a5fa, #2563eb);">
+              <span>AB</span>
+            </div>
+            <div>
+              <strong>Antoine Bernard</strong>
+              <span>Nice, Berger Australien</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" onclick="prevSlide()" id="slide-prev" aria-label="Précédent">←</button>
+        <div class="slider-dots" id="slider-dots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+          <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
+        <button class="slider-btn" onclick="nextSlide()" id="slide-next" aria-label="Suivant">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BECOME A GROOMER ===== -->
+  <section class="become-groomer" id="become-groomer">
+    <div class="container">
+      <div class="become-card">
+        <div class="become-text">
+          <span class="section-tag">Vous êtes toiletteur ?</span>
+          <h2>Rejoignez notre réseau de professionnels</h2>
+          <p>Développez votre clientèle, gérez vos réservations et augmentez vos revenus grâce à notre plateforme.</p>
+          <ul class="become-list">
+            <li>✅ Inscription gratuite</li>
+            <li>✅ Profil mis en avant</li>
+            <li>✅ Gestion agenda intégrée</li>
+            <li>✅ Paiements sécurisés</li>
+          </ul>
+          <a href="#contact" class="btn btn-white" id="join-groomer-btn">Rejoindre la plateforme →</a>
+        </div>
+        <div class="become-image">
+          <img src="images/groomer_portrait.png" alt="Toiletteur professionnel" />
+          <div class="become-stats">
+            <div class="bstat">
+              <strong>+40%</strong>
+              <span>de revenus en moyenne</span>
+            </div>
+            <div class="bstat">
+              <strong>0€</strong>
+              <span>Commission les 3 premiers mois</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Questions fréquentes</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" id="faq-1">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Comment fonctionne la mise en relation ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Entrez votre localisation et les besoins de votre chien. Nous affichons les toiletteurs disponibles près de chez vous avec leurs tarifs, disponibilités et avis clients. Vous choisissez et réservez en un clic.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq-2">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Les toiletteurs sont-ils certifiés ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Tous nos toiletteurs passent par un processus de vérification rigoureux : diplômes, assurances, et évaluation de leurs locaux. Les badges "Certifié" indiquent qu'ils ont validé toutes les étapes.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq-3">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Puis-je annuler ou modifier une réservation ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Oui ! Vous pouvez annuler ou modifier gratuitement jusqu'à 24h avant votre rendez-vous. En dessous de ce délai, des frais peuvent s'appliquer selon la politique du toiletteur.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq-4">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Comment se passe le paiement ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Le paiement est 100% sécurisé via notre plateforme (Stripe). Vous êtes débité uniquement après la prestation. Plusieurs moyens de paiement acceptés : CB, PayPal, virement.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq-5">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Mon chien est anxieux, que faire ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Précisez-le lors de la réservation. De nombreux toiletteurs sont formés à gérer les chiens stressés et proposent des séances adaptées. Vous pouvez aussi filtrer par toiletteurs spécialisés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-text">
+          <span class="section-tag">Contact</span>
+          <h2>Une question ?<br/>On est là pour vous 🐾</h2>
+          <p>Notre équipe répond dans les 2h en semaine.</p>
+          <div class="contact-infos">
+            <div class="contact-info"><span>📧</span> contact@pawgroom.fr</div>
+            <div class="contact-info"><span>📞</span> 01 23 45 67 89</div>
+            <div class="contact-info"><span>🕐</span> Lun–Ven : 9h – 18h</div>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Prénom</label>
+              <input type="text" id="fname" placeholder="Marie" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Nom</label>
+              <input type="text" id="lname" placeholder="Dupont" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="marie@exemple.fr" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Votre message…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="submit-contact">Envoyer le message</button>
+          <p class="form-success" id="form-success">✅ Message envoyé ! Nous vous répondrons sous 2h.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">🐾</span>
+            <span class="logo-text">Paw<span class="logo-accent">Groom</span></span>
+          </a>
+          <p>La plateforme de référence pour le toilettage canin et la mise en relation entre propriétaires et professionnels.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" id="social-fb" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" id="social-ig" aria-label="Instagram">ig</a>
+            <a href="#" class="social-link" id="social-tt" aria-label="TikTok">tt</a>
+            <a href="#" class="social-link" id="social-yt" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Bain & Séchage</a></li>
+            <li><a href="#">Toilettage Complet</a></li>
+            <li><a href="#">Coupe & Stylisme</a></li>
+            <li><a href="#">Spa Canin</a></li>
+            <li><a href="#">À Domicile</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Plateforme</h4>
+          <ul>
+            <li><a href="#">Comment ça marche</a></li>
+            <li><a href="#">Devenir toiletteur</a></li>
+            <li><a href="#">Nos toiletteurs</a></li>
+            <li><a href="#">Tarifs</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="#">Mentions légales</a></li>
+            <li><a href="#">CGU</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+            <li><a href="#">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PawGroom. Tous droits réservés. 🐾 Fait avec ❤️ pour les chiens de France.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL RÉSERVATION ===== -->
+  <div class="modal-overlay" id="booking-modal" onclick="closeModalOutside(event)">
+    <div class="modal" id="modal-box">
+      <button class="modal-close" onclick="closeModal()" id="modal-close-btn" aria-label="Fermer">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji">🐾</span>
+        <h2>Réserver une séance</h2>
+        <p>Remplissez le formulaire pour être mis en relation avec un toiletteur</p>
+      </div>
+      <form class="modal-form" id="modal-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-fname">Prénom</label>
+            <input type="text" id="m-fname" placeholder="Votre prénom" required />
+          </div>
+          <div class="form-group">
+            <label for="m-dog">Nom du chien</label>
+            <input type="text" id="m-dog" placeholder="Rex, Bella…" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="m-service">Service souhaité</label>
+          <select id="m-service" required>
+            <option value="">Choisir un service</option>
+            <option>Bain & Séchage — 25€</option>
+            <option>Toilettage Complet — 45€</option>
+            <option>Coupe & Stylisme — 35€</option>
+            <option>Spa & Relaxation — 55€</option>
+            <option>Soins des Griffes — 15€</option>
+            <option>À Domicile — 65€</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-date">Date souhaitée</label>
+            <input type="date" id="m-date" required />
+          </div>
+          <div class="form-group">
+            <label for="m-time">Heure</label>
+            <select id="m-time" required>
+              <option value="">Choisir</option>
+              <option>09:00</option>
+              <option>10:00</option>
+              <option>11:00</option>
+              <option>14:00</option>
+              <option>15:00</option>
+              <option>16:00</option>
+              <option>17:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="m-city">Votre ville</label>
+          <input type="text" id="m-city" placeholder="Paris, Lyon, Bordeaux…" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submit-booking">
+          Confirmer la réservation ✨
+        </button>
+      </form>
+      <div class="modal-success" id="modal-success">
+        <span class="success-emoji">🎉</span>
+        <h3>Réservation confirmée !</h3>
+        <p>Un toiletteur vous contactera dans les prochaines minutes. Votre chien va adorer !</p>
+        <button class="btn btn-primary" onclick="closeModal()" id="modal-ok-btn">Super, merci !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="scroll-top" id="scroll-top" onclick="scrollToTop()" aria-label="Haut de page">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
